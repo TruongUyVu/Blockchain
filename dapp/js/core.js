@@ -1,5 +1,5 @@
 /*
- * core.js – phần lõi dùng chung của DApp BlogChain:
+ * core.js – phần lõi dùng chung của DApp Blockchain:
  *   mạng & nguồn RPC, nạp contract từ contracts.json, ví MetaMask, gửi giao dịch, nhật ký / thông báo,
  *   theo dõi sự kiện mới, và CƠ CHẾ MODULE để gắn thêm chức năng.
  *

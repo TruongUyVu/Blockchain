@@ -1,9 +1,9 @@
-# Hướng dẫn tham gia BlogChain (dành cho sinh viên)
+# Hướng dẫn tham gia Blockchain (dành cho sinh viên)
 
-BlogChain là DApp thực hành Web3 của **Viện Công nghệ Tài chính – Trường Đại học Đại Nam**. Cả lớp viết bài, chuyển
+Blockchain là DApp thực hành Web3 của **Viện Công nghệ Tài chính – Trường Đại học Đại Nam**. Cả lớp viết bài, chuyển
 tiền thử nghiệm và xác thực tài liệu trên **cùng một blockchain**: ai đăng gì, mọi người đều thấy ngay.
 
-👉 **Link DApp:** https://truonguyvu.github.io/Blogchain/dapp/
+👉 **Link DApp:** https://truonguyvu.github.io/Blockchain/dapp/
 
 > **Chỉ xem** bài viết, lịch sử giao dịch, kiểm tra tài liệu: mở link là xem được, **không cần làm gì thêm**.
 > Muốn **đăng bài, chuyển tiền, đăng ký tài liệu** thì làm 4 bước dưới đây (khoảng 10 phút).
@@ -89,4 +89,4 @@ Khoảng **0,001 ETH** đủ để đăng chừng 15 bài hoặc chuyển tiền
   **👁️ Hiện lại** để bỏ ẩn (đánh dấu ô "Hiện cả bài đã xóa hoặc bị ẩn" để thấy các bài đang ẩn).
 - **Thêm trợ giảng làm quản trị viên:** mở **Kiểm duyệt nội dung** ở cuối thẻ Blog, dán địa chỉ ví của trợ giảng, bấm
   **Thêm quản trị viên**. Trợ giảng ẩn / hiện bài được nhưng không thêm được quản trị viên khác.
-- Sinh viên muốn **cùng phát triển mã nguồn** hoặc **tự dựng bản BlogChain riêng** làm đồ án: xem [CONTRIBUTING.md](CONTRIBUTING.md).
+- Sinh viên muốn **cùng phát triển mã nguồn** hoặc **tự dựng bản Blockchain riêng** làm đồ án: xem [CONTRIBUTING.md](CONTRIBUTING.md).

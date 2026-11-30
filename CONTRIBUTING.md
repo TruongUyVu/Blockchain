@@ -1,6 +1,6 @@
-# Cùng phát triển BlogChain
+# Cùng phát triển Blockchain
 
-Tài liệu cho trợ giảng và sinh viên muốn **sửa mã nguồn, thêm chức năng** hoặc **tự dựng một bản BlogChain riêng** làm đồ án.
+Tài liệu cho trợ giảng và sinh viên muốn **sửa mã nguồn, thêm chức năng** hoặc **tự dựng một bản Blockchain riêng** làm đồ án.
 Chỉ muốn dùng DApp (đăng bài, chuyển tiền): xem [HUONG-DAN-THAM-GIA.md](HUONG-DAN-THAM-GIA.md).
 
 ## Ba cách tham gia
@@ -17,8 +17,8 @@ Chỉ muốn dùng DApp (đăng bài, chuyển tiền): xem [HUONG-DAN-THAM-GIA.
 2. Lấy mã nguồn (cách A, C: fork trước rồi clone **bản fork của bạn**):
 
 ```
-git clone https://github.com/<tên-github-của-bạn>/Blogchain.git
-cd Blogchain\blogchain-truffle
+git clone https://github.com/<tên-github-của-bạn>/Blockchain.git
+cd Blockchain\blogchain-truffle
 npm install
 ```
 
@@ -29,7 +29,7 @@ npm install
 
 ## A. Fork và gửi Pull Request
 
-1. Trên trang https://github.com/TruongUyVu/Blogchain bấm **Fork**, rồi clone bản fork như trên.
+1. Trên trang https://github.com/TruongUyVu/Blockchain bấm **Fork**, rồi clone bản fork như trên.
 2. Tạo nhánh riêng cho mỗi việc: `git checkout -b sua-giao-dien-blog`.
 3. Sửa mã, rồi **tự kiểm tra** (xem [Danh sách kiểm tra](#danh-sách-kiểm-tra-trước-khi-gửi)).
 4. Commit với lời nhắn tiếng Việt rõ ràng, `git push origin sua-giao-dien-blog`.
@@ -42,11 +42,11 @@ Chủ repo vào **Settings → Collaborators → Add people**, nhập tên GitHu
 Cộng tác viên push thẳng được lên repo, nên vẫn nên **làm trên nhánh riêng và mở Pull Request** để chủ repo xem trước,
 không push thẳng lên `main`.
 
-## C. Tự dựng bản BlogChain riêng
+## C. Tự dựng bản Blockchain riêng
 
 1. **Fork** repo về tài khoản của bạn.
 2. Bản fork → **Settings → Pages → Deploy from a branch → `main` / `(root)` → Save**. Khoảng 1 phút sau có link
-   `https://<tên-github-của-bạn>.github.io/Blogchain/dapp/`.
+   `https://<tên-github-của-bạn>.github.io/Blockchain/dapp/`.
    Lúc này trang vẫn **đọc dữ liệu từ contract của bản gốc** (địa chỉ nằm trong `dapp/contracts.json`).
 3. Deploy contract **của bạn** lên Sepolia:
    - Tạo `.env` (xem `blogchain-truffle/.env.example`) với private key của **một ví riêng để deploy**.

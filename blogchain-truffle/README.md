@@ -1,6 +1,6 @@
-# BlogChain – hướng dẫn cho người phát triển
+# Blockchain – hướng dẫn cho người phát triển
 
-Smart contract (Truffle + Solidity 0.8.19) và quy trình phát triển của DApp BlogChain:
+Smart contract (Truffle + Solidity 0.8.19) và quy trình phát triển của DApp Blockchain:
 thử trên máy với **Ganache**, deploy lên mạng thử nghiệm **Sepolia**, giao diện ở thư mục `../dapp` trên GitHub Pages.
 Giới thiệu chung và hướng dẫn cho người dùng: [README ở thư mục gốc](../README.md).
 
@@ -114,7 +114,7 @@ npm run deploy:sepolia
 5. **Tăng số phiên bản** để trình duyệt không dùng bản lưu tạm cũ (GitHub Pages cho lưu 10 phút):
    - sửa `contracts.json` → tăng `?v=` trong `CONTRACTS_JSON_URL` (`../dapp/js/core.js`);
    - sửa file `.js` / `style.css` của giao diện → tăng `?v=` tương ứng trong `../dapp/index.html`.
-6. Commit, push lên nhánh `main`; khoảng 1 phút sau trang https://truonguyvu.github.io/Blogchain/dapp/ có bản mới
+6. Commit, push lên nhánh `main`; khoảng 1 phút sau trang https://truonguyvu.github.io/Blockchain/dapp/ có bản mới
    (GitHub Pages: Settings → Pages → Deploy from a branch → `main` / root).
 
 Contract đang dùng trên Sepolia:

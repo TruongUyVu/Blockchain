@@ -1,9 +1,12 @@
-# BlogChain
+# Blockchain
 
 DApp học tập Web3 của **Viện Công nghệ Tài chính – Trường Đại học Đại Nam**: viết blog, chuyển tiền và xác thực
 tài liệu trên blockchain. Chạy trên mạng thử nghiệm **Sepolia**, giao diện công khai trên GitHub Pages.
 
-👉 **Dùng thử:** https://truonguyvu.github.io/Blogchain/dapp/
+👉 **Dùng thử:** https://truonguyvu.github.io/Blockchain/dapp/
+
+> Tên dự án trước đây là **BlogChain** (link cũ `truonguyvu.github.io/Blogchain/dapp/` không còn dùng được, hãy dùng link mới
+> ở trên). Contract bài viết vẫn tên `BlogChain` vì contract đã deploy trên blockchain thì không đổi tên được.
 
 > ⚠️ Đây là mạng **thử nghiệm**: ETH ở đây **không có giá trị thật**. Mọi bài viết, giao dịch và tên tài liệu đều
 > **công khai** và **không thể xóa vĩnh viễn**, đừng đăng số điện thoại, CCCD, địa chỉ nhà hay thông tin cá nhân.
@@ -76,7 +79,7 @@ Smart contract trên Sepolia, **mã nguồn đã xác minh** (Sourcify, mức `e
 ## Cấu trúc thư mục
 
 ```
-Blogchain/
+Blockchain/
 ├── blogchain-truffle/      # Smart contract (Solidity 0.8.19), migrations, 46 test tự động, script deploy / export / verify
 │                           # → hướng dẫn chi tiết cho người phát triển: blogchain-truffle/README.md
 ├── dapp/                   # Giao diện web: index.html, style.css, js/ (lõi + từng chức năng), contracts.json (tạo tự động)
