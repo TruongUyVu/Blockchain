@@ -1072,6 +1072,25 @@ textarea.input-field { resize: vertical; line-height: 1.6; }
 
 .questions { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary); }
 
+/* ---------- Tra cứu tài khoản ---------- */
+.account-mine { align-self: flex-start; margin-top: 8px; }
+.addr-with-link { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.addr-with-link .mono { overflow-wrap: anywhere; }
+.account-roles { display: inline-flex; flex-wrap: wrap; gap: 8px; }
+.role-chip {
+  display: inline-block; padding: 2px 10px; border-radius: 999px;
+  background: var(--lookup-soft); color: var(--lookup); font-weight: 700; font-size: 0.85rem;
+}
+.role-plain { background: var(--surface-soft); color: var(--text-secondary); font-weight: 600; }
+.account-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0 6px; }
+.account-stat {
+  display: flex; flex-direction: column; gap: 2px; padding: 12px 14px;
+  border-radius: var(--radius-sm); background: var(--lookup-soft); border: 1px solid #c9dcfb;
+}
+.account-stat strong { font-family: var(--font-mono); font-size: 1.1rem; color: var(--lookup); overflow-wrap: anywhere; }
+.account-stat span { font-size: 0.85rem; color: var(--text-secondary); }
+.lookup-result .card-subtitle { margin-top: 10px; }
+
 /* ---------- Màn hình nhỏ ---------- */
 @media (max-width: 900px) {
   .grid-2 { grid-template-columns: 1fr; }
@@ -1098,6 +1117,7 @@ textarea.input-field { resize: vertical; line-height: 1.6; }
   .detail-label { flex: none; }
   .toast-area { right: 12px; left: 12px; bottom: 12px; max-width: none; }
   .calc-main, .calc-scenarios, .flow { grid-template-columns: 1fr; }
+  .account-stats { grid-template-columns: 1fr 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

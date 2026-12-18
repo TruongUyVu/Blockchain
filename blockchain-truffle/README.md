@@ -189,7 +189,7 @@ dapp/
 │   ├── docs.js         # thẻ Xác thực (DocumentRegistry)
 │   ├── issuers.js      # người phát hành đã xác minh (IssuerRegistry), trong thẻ Xác thực
 │   ├── lending.js      # thẻ Cho vay: máy tính khoản vay, thông số đề xuất LENDING_RULES (contract P2P: đợt sau)
-│   └── lookup.js       # thẻ Tra cứu (mọi giao dịch)
+│   └── lookup.js       # thẻ Tra cứu: một giao dịch theo mã; một tài khoản theo địa chỉ (bảng ACCOUNT_EVENTS: thêm contract mới vào đây)
 └── app.js              # khởi động: startApp(), nạp SAU CÙNG
 ```
 

@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <!-- ?v=...: đổi số này mỗi lần sửa CSS/JS để trình duyệt tải bản mới thay vì bản lưu tạm (GitHub Pages lưu 10 phút) -->
-  <link rel="stylesheet" href="style.css?v=17" />
+  <link rel="stylesheet" href="style.css?v=18" />
   <!-- Ethers.js v6 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
 </head>
@@ -537,6 +537,27 @@
         </div>
         <div id="txLookupResult" class="lookup-result"></div>
       </div>
+
+      <!-- Tra cứu tài khoản: mọi hoạt động của một ví trên các contract của DApp -->
+      <div class="card card-narrow">
+        <div class="card-head">
+          <h2 class="card-title">Tra cứu tài khoản</h2>
+          <span class="chip chip-read">Chỉ đọc · miễn phí</span>
+        </div>
+        <p class="card-desc">Dán một địa chỉ ví để xem số dư, bài đã đăng, các lần chuyển và nhận tiền, tài liệu đã đăng ký và vai trò của ví đó trong DApp.</p>
+        <div class="form-group">
+          <label for="accountLookupInput">Địa chỉ ví</label>
+          <div class="input-row">
+            <input type="text" id="accountLookupInput" placeholder="0x... (42 ký tự)" class="input-field mono" />
+            <button id="accountLookupBtn" class="btn btn-info">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1"/></svg>
+              <span>Tra cứu</span>
+            </button>
+          </div>
+          <button id="accountMineBtn" class="btn btn-ghost btn-sm account-mine" hidden>Dùng ví của tôi</button>
+        </div>
+        <div id="accountLookupResult" class="lookup-result"></div>
+      </div>
     </section>
 
     <!-- ===================== NHẬT KÝ ===================== -->
@@ -585,7 +606,7 @@
   <script src="js/docs.js?v=16"></script>
   <script src="js/issuers.js?v=16"></script>
   <script src="js/lending.js?v=1"></script>
-  <script src="js/lookup.js?v=15"></script>
+  <script src="js/lookup.js?v=16"></script>
   <script src="app.js?v=16"></script>
 </body>
 </html>

@@ -54,7 +54,7 @@ Khoảng **0,001 ETH** đủ để đăng chừng 15 bài hoặc chuyển tiền
 | **Chuyển tiền** | Chuyển 0,0001 ETH cho bạn cùng lớp kèm ghi chú, xem giao dịch hiện trong bảng lịch sử của cả hai |
 | **Xác thực** | Đăng ký một file (ví dụ bài tập PDF), sửa một chữ trong file rồi kiểm tra lại: DApp báo file **không khớp**. Tài liệu bạn đăng ký hiện nhãn **"chưa xác minh"**, còn tài liệu của Viện hiện **"✔ Viện Công nghệ Tài chính…"**: cùng là bản gốc, nhưng chỉ tài liệu có dấu ✔ là do đơn vị có thẩm quyền phát hành |
 | **Cho vay** | Đọc bài học về cho vay ngang hàng, rồi dùng **Máy tính khoản vay** (không cần ví): thử vay 10 phút với lãi 5% và giải thích vì sao lãi quy ra năm lại rất lớn; so sánh hai kịch bản trả đúng hạn / quá hạn |
-| **Tra cứu** | Dán mã giao dịch (TX hash) để xem người gửi, người nhận, số tiền, phí gas |
+| **Tra cứu** | Dán mã giao dịch (TX hash) để xem người gửi, người nhận, số tiền, phí gas. Ở ô **Tra cứu tài khoản**, dán địa chỉ ví của một bạn cùng lớp (hoặc bấm **Dùng ví của tôi**) để xem ví đó đã làm gì trên DApp; bấm **Xem tài khoản** cạnh người gửi / người nhận của một giao dịch để chuyển sang xem ví đó |
 | **Nhật ký** | Xem từng bước DApp làm: kết nối ví, gửi giao dịch, nhận sự kiện mới từ blockchain |
 
 ## Quy tắc nội dung

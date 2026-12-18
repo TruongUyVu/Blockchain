@@ -19,7 +19,7 @@ tài liệu trên blockchain. Chạy trên mạng thử nghiệm **Sepolia**, gi
 | **Chuyển tiền** | Chuyển ETH thử nghiệm sang ví khác kèm ghi chú; **phát ETH cho nhiều ví** (tối đa 100) trong một giao dịch; bảng lịch sử chuyển tiền | Xem lịch sử: không · Chuyển: có |
 | **Xác thực** | Kéo thả một file để kiểm tra có đúng bản gốc đã đăng ký không, và **ai phát hành** (✔ đơn vị đã xác minh hay ví chưa xác minh); đăng ký hoặc thu hồi tài liệu | Kiểm tra: không · Đăng ký, thu hồi: có |
 | **Cho vay** | **Máy tính khoản vay** (thế chấp cần gửi, số phải trả, lãi quy ra năm, kịch bản trả đúng hạn / quá hạn) và bài học về cho vay ngang hàng (P2P). Vay / cho vay thật trên blockchain: đợt sau | Không |
-| **Tra cứu** | Dán mã giao dịch (TX hash) để xem người gửi, người nhận, số tiền, phí gas, trạng thái | Không |
+| **Tra cứu** | Dán mã giao dịch (TX hash) để xem người gửi, người nhận, số tiền, phí gas, trạng thái. **Tra cứu tài khoản**: dán địa chỉ ví để xem số dư, vai trò (người phát hành đã xác minh, quản trị viên), số bài đã đăng, tiền đã gửi / nhận, tài liệu đã đăng ký và bảng mọi hoạt động của ví trên DApp | Không |
 | **Nhật ký** | Ghi lại từng bước: kết nối ví, gửi giao dịch, sự kiện mới trên blockchain, lỗi | Không |
 
 Khi xác thực tài liệu, **file không được tải lên đâu cả**: trình duyệt tự tính "dấu vân tay" SHA-256 của file, chỉ
