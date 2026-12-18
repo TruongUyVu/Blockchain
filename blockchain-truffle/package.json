@@ -1,5 +1,5 @@
 {
-  "name": "blogchain-truffle",
+  "name": "blockchain-truffle",
   "version": "1.0.0",
   "private": true,
   "description": "Hợp đồng BlogChain (Truffle) - chạy cục bộ với Ganache hoặc deploy lên testnet Sepolia",

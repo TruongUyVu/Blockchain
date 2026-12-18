@@ -8,7 +8,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
   <!-- ?v=...: đổi số này mỗi lần sửa CSS/JS để trình duyệt tải bản mới thay vì bản lưu tạm (GitHub Pages lưu 10 phút) -->
-  <link rel="stylesheet" href="style.css?v=16" />
+  <link rel="stylesheet" href="style.css?v=17" />
   <!-- Ethers.js v6 CDN -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/ethers/6.13.4/ethers.umd.min.js"></script>
 </head>
@@ -104,6 +104,10 @@
       <button class="tab tab-verify" role="tab" data-tab="verify" aria-selected="false">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="m9 12 2 2 4-4"/></svg>
         <span>Xác thực</span>
+      </button>
+      <button class="tab tab-lending" role="tab" data-tab="lending" aria-selected="false">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 17h3l3.5-3.5a2.1 2.1 0 0 0-3-3L12 13"/><path d="m7 21 1.6-1.4c.3-.4.8-.6 1.4-.6h4c1.1 0 2.1-.4 2.8-1.2l4.6-4.4a2 2 0 0 0-2.75-2.91l-4.2 3.9"/><path d="m2 16 6 6"/><circle cx="16" cy="9" r="2.9"/><circle cx="6" cy="5" r="3"/></svg>
+        <span>Cho vay</span>
       </button>
       <button class="tab tab-lookup" role="tab" data-tab="lookup" aria-selected="false">
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
@@ -386,6 +390,133 @@
       </details>
     </section>
 
+    <!-- ===================== CHO VAY P2P (đợt 1: máy tính + bài học, chưa có contract) ===================== -->
+    <section class="tab-panel theme-lending" data-panel="lending" role="tabpanel" hidden>
+      <div class="notice notice-lending">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+        <div><strong>Đang xây dựng.</strong> Hiện có <strong>Máy tính khoản vay</strong> và <strong>bài học</strong> về cho vay ngang hàng. Vay và cho vay thật trên blockchain (ETH thử nghiệm) sẽ có ở đợt sau.</div>
+      </div>
+
+      <!-- Máy tính khoản vay: tính ngay trên trình duyệt, không cần ví, không ghi gì lên blockchain -->
+      <div class="grid-2">
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Máy tính khoản vay</h2>
+            <span class="chip chip-read">Không cần ví · miễn phí</span>
+          </div>
+          <p class="card-desc">Nhập thử một khoản vay để biết phải thế chấp bao nhiêu và phải trả bao nhiêu. Không có gì được gửi lên blockchain.</p>
+          <div class="form-group">
+            <label for="calcPrincipalInput">Số tiền muốn vay (ETH)</label>
+            <input type="text" id="calcPrincipalInput" placeholder="Ví dụ: 0.002" inputmode="decimal" class="input-field input-amount mono" />
+          </div>
+          <div class="grid-2 grid-tight">
+            <div class="form-group">
+              <label for="calcInterestInput">Lãi cố định (% tiền gốc)</label>
+              <input type="text" id="calcInterestInput" placeholder="Ví dụ: 5" inputmode="decimal" class="input-field input-amount mono" />
+            </div>
+            <div class="form-group">
+              <label for="calcDurationInput">Thời hạn</label>
+              <div class="input-row input-row-tight">
+                <input type="text" id="calcDurationInput" placeholder="Ví dụ: 7" inputmode="numeric" class="input-field input-amount mono" />
+                <select id="calcDurationUnit" class="input-field select-unit" aria-label="Đơn vị thời hạn">
+                  <option value="60">phút</option>
+                  <option value="3600">giờ</option>
+                  <option value="86400" selected>ngày</option>
+                </select>
+              </div>
+            </div>
+          </div>
+          <div class="calc-actions">
+            <button id="calcExampleBtn" class="btn btn-ghost">Điền ví dụ mẫu</button>
+            <button id="calcClearBtn" class="btn btn-ghost">Xóa</button>
+          </div>
+          <p class="hint" id="calcRulesHint"></p>
+        </div>
+
+        <div class="card">
+          <div class="card-head">
+            <h2 class="card-title">Kết quả</h2>
+          </div>
+          <div id="calcResult" class="calc-result">
+            <div class="empty">Nhập số tiền, lãi và thời hạn ở bên trái để xem kết quả.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bài học -->
+      <div class="card">
+        <div class="card-head">
+          <h2 class="card-title">Học về cho vay ngang hàng (P2P)</h2>
+          <span class="chip chip-read">Đọc trước buổi thực hành</span>
+        </div>
+
+        <div class="lesson-grid">
+          <div class="lesson">
+            <h3 class="lesson-title"><span class="lesson-num">1</span> Cho vay ngang hàng là gì?</h3>
+            <p>Người cần tiền và người có tiền <strong>gặp nhau trực tiếp</strong>, không qua ngân hàng. Trên blockchain, “người giữ tiền và giữ luật” là một <strong>smart contract</strong>: một đoạn chương trình công khai, ai cũng đọc được, không ai sửa lén được.</p>
+          </div>
+          <div class="lesson">
+            <h3 class="lesson-title"><span class="lesson-num">2</span> Ký quỹ (escrow)</h3>
+            <p>Người vay gửi tài sản thế chấp vào contract. Contract <strong>giữ hộ</strong>, không ai rút được ngoài các trường hợp đã viết sẵn: trả nợ xong thì trả lại người vay, quá hạn thì giao cho người cho vay.</p>
+          </div>
+          <div class="lesson">
+            <h3 class="lesson-title"><span class="lesson-num">3</span> Vì sao thế chấp nhiều hơn số vay?</h3>
+            <p>Contract chỉ biết <strong>địa chỉ ví</strong>, không biết tên, nơi làm việc hay lịch sử tín dụng. Không đòi nợ được ngoài đời, nên phải giữ tài sản <strong>lớn hơn</strong> khoản vay (đề xuất 150%) để người cho vay không bị lỗ nếu người vay bỏ trốn.</p>
+          </div>
+          <div class="lesson">
+            <h3 class="lesson-title"><span class="lesson-num">4</span> Vậy ai cần vay kiểu này?</h3>
+            <p>Người có tài sản nhưng <strong>không muốn bán</strong> (ví dụ tin giá sẽ tăng) mà cần tiền mặt ngay. Ngoài đời giống <strong>cầm đồ</strong>: mang vàng đi cầm để lấy tiền, trả đủ thì chuộc lại vàng.</p>
+          </div>
+        </div>
+
+        <h3 class="card-subtitle">Vòng đời một khoản vay</h3>
+        <ol class="flow" aria-label="Các bước của một khoản vay">
+          <li class="flow-step">
+            <span class="flow-num">1</span>
+            <strong>Tạo yêu cầu vay</strong>
+            <span>Người vay ghi số tiền, lãi, thời hạn và <em>gửi thế chấp</em> vào contract.</span>
+          </li>
+          <li class="flow-step">
+            <span class="flow-num">2</span>
+            <strong>Được cho vay</strong>
+            <span>Người cho vay gửi đúng tiền gốc; contract chuyển ngay cho người vay. Bắt đầu tính hạn.</span>
+          </li>
+          <li class="flow-step flow-good">
+            <span class="flow-num">3a</span>
+            <strong>Trả nợ đúng hạn</strong>
+            <span>Người vay trả gốc + lãi → người cho vay nhận tiền, người vay <em>nhận lại thế chấp</em>.</span>
+          </li>
+          <li class="flow-step flow-bad">
+            <span class="flow-num">3b</span>
+            <strong>Quá hạn chưa trả</strong>
+            <span>Người cho vay bấm <em>Thu thế chấp</em> → contract giao toàn bộ thế chấp cho người cho vay.</span>
+          </li>
+        </ol>
+        <p class="hint">Trước bước 2, người vay có thể <strong>hủy yêu cầu</strong> và nhận lại đủ thế chấp.</p>
+
+        <div class="grid-2 grid-tight">
+          <div>
+            <h3 class="card-subtitle">Rủi ro cần biết</h3>
+            <ul class="tips">
+              <li><strong>Giao dịch không hoàn tác được.</strong> Gửi nhầm số tiền hay nhầm khoản vay là mất phí gas.</li>
+              <li><strong>Lỗi trong contract</strong> có thể làm kẹt tiền. Vì vậy contract phải được kiểm thử kỹ và công khai mã nguồn.</li>
+              <li><strong>Giá tài sản thế chấp thay đổi.</strong> Ở đây vay ETH, thế chấp ETH nên không bị ảnh hưởng; các nền tảng thật dùng nhiều loại tài sản nên phải theo dõi giá và thanh lý khi giá giảm.</li>
+              <li><strong>Pháp lý:</strong> cho vay P2P bằng tiền thật ở Việt Nam thuộc diện quản lý của Ngân hàng Nhà nước. Ở đây chỉ dùng ETH thử nghiệm để học.</li>
+            </ul>
+          </div>
+          <div>
+            <h3 class="card-subtitle">Câu hỏi thảo luận</h3>
+            <ol class="questions">
+              <li>So với vay ngân hàng, người vay ở đây được gì và mất gì?</li>
+              <li>Nếu bỏ yêu cầu thế chấp thì điều gì sẽ xảy ra?</li>
+              <li>Vay 10 phút với lãi 5%, quy ra lãi một năm là bao nhiêu? Vì sao con số lại lớn như vậy? (Thử bằng Máy tính ở trên.)</li>
+              <li>Vì sao contract không có chức năng cho “quản trị viên” rút tiền của người dùng?</li>
+            </ol>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- ===================== TRA CỨU ===================== -->
     <section class="tab-panel theme-lookup" data-panel="lookup" role="tabpanel" hidden>
       <div class="card card-narrow">
@@ -448,12 +579,13 @@
   </div>
 
   <!-- Lõi → các module chức năng → app.js (khởi động). Thêm chức năng mới: thêm <script src="js/<tên>.js"> trước app.js -->
-  <script src="js/core.js?v=18"></script>
+  <script src="js/core.js?v=19"></script>
   <script src="js/blog.js?v=15"></script>
   <script src="js/transfer.js?v=16"></script>
   <script src="js/docs.js?v=16"></script>
   <script src="js/issuers.js?v=16"></script>
+  <script src="js/lending.js?v=1"></script>
   <script src="js/lookup.js?v=15"></script>
-  <script src="app.js?v=15"></script>
+  <script src="app.js?v=16"></script>
 </body>
 </html>

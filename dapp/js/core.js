@@ -53,7 +53,7 @@ const NETWORKS = {
       { url: 'https://0xrpc.io/sep', logChunk: 9000, batch: false }
     ],
     explorer: 'https://sepolia.etherscan.io',
-    // Trang xem mã nguồn contract đã xác minh (npm run verify / verify:legacy trong blogchain-truffle)
+    // Trang xem mã nguồn contract đã xác minh (npm run verify / verify:legacy trong blockchain-truffle)
     sourceViewer: 'https://repo.sourcify.dev/11155111/',
     params: {
       chainId: '0xaa36a7',
@@ -83,7 +83,7 @@ const NETWORKS = {
 const NET = NETWORKS.sepolia;
 
 // ---------- Kho contract: ABI + địa chỉ đọc từ contracts.json ----------
-// contracts.json do lệnh "npm run export" (blogchain-truffle) tạo ra sau mỗi lần deploy; tăng ?v= khi file đổi.
+// contracts.json do lệnh "npm run export" (blockchain-truffle) tạo ra sau mỗi lần deploy; tăng ?v= khi file đổi.
 const CONTRACTS_JSON_URL = 'contracts.json?v=3';
 const ABI = {}; // tên contract → ABI
 const DEPLOYED = {}; // tên contract → { address, deployBlock } trên mạng NET

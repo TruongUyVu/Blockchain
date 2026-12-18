@@ -18,6 +18,7 @@ tài liệu trên blockchain. Chạy trên mạng thử nghiệm **Sepolia**, gi
 | **Blog** | Xem bài viết và lịch sử đăng / sửa / xóa; đăng bài; tác giả sửa hoặc xóa (xóa mềm) bài của mình; giảng viên và quản trị viên ẩn bài không phù hợp kèm lý do công khai | Xem: không · Đăng, sửa, xóa, ẩn: có |
 | **Chuyển tiền** | Chuyển ETH thử nghiệm sang ví khác kèm ghi chú; **phát ETH cho nhiều ví** (tối đa 100) trong một giao dịch; bảng lịch sử chuyển tiền | Xem lịch sử: không · Chuyển: có |
 | **Xác thực** | Kéo thả một file để kiểm tra có đúng bản gốc đã đăng ký không, và **ai phát hành** (✔ đơn vị đã xác minh hay ví chưa xác minh); đăng ký hoặc thu hồi tài liệu | Kiểm tra: không · Đăng ký, thu hồi: có |
+| **Cho vay** | **Máy tính khoản vay** (thế chấp cần gửi, số phải trả, lãi quy ra năm, kịch bản trả đúng hạn / quá hạn) và bài học về cho vay ngang hàng (P2P). Vay / cho vay thật trên blockchain: đợt sau | Không |
 | **Tra cứu** | Dán mã giao dịch (TX hash) để xem người gửi, người nhận, số tiền, phí gas, trạng thái | Không |
 | **Nhật ký** | Ghi lại từng bước: kết nối ví, gửi giao dịch, sự kiện mới trên blockchain, lỗi | Không |
 
@@ -80,10 +81,10 @@ Smart contract trên Sepolia, **mã nguồn đã xác minh** (Sourcify, mức `e
 
 ```
 Blockchain/
-├── blogchain-truffle/      # Smart contract (Solidity 0.8.19), migrations, 46 test tự động, script deploy / export / verify
-│                           # → hướng dẫn chi tiết cho người phát triển: blogchain-truffle/README.md
+├── blockchain-truffle/     # Smart contract (Solidity 0.8.19), migrations, 46 test tự động, script deploy / export / verify
+│                           # → hướng dẫn chi tiết cho người phát triển: blockchain-truffle/README.md
 ├── dapp/                   # Giao diện web: index.html, style.css, js/ (lõi + từng chức năng), contracts.json (tạo tự động)
-├── docs/P2P-THIET-KE.md    # Thiết kế chức năng cho vay ngang hàng (chưa triển khai)
+├── docs/P2P-THIET-KE.md    # Thiết kế cho vay ngang hàng (web đã có máy tính khoản vay + bài học; contract chưa làm)
 ├── HUONG-DAN-THAM-GIA.md   # Hướng dẫn cho sinh viên và giảng viên dùng DApp
 ├── CONTRIBUTING.md         # Hướng dẫn cùng phát triển / tự dựng bản riêng
 └── chay-dapp.bat           # Chạy giao diện trên máy tại http://localhost:3000 (Windows) khi thử với Ganache
@@ -93,7 +94,7 @@ Blockchain/
 
 Yêu cầu: Node.js 20, Truffle 5.x (`npm i -g truffle`), Ganache (để thử trên máy), MetaMask.
 Các bước cài đặt, chạy với Ganache, deploy lên Sepolia, xác minh mã nguồn và xử lý lỗi:
-xem **[blogchain-truffle/README.md](blogchain-truffle/README.md)**.
+xem **[blockchain-truffle/README.md](blockchain-truffle/README.md)**.
 
 ## Lưu ý an toàn
 

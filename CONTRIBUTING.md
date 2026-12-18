@@ -18,11 +18,11 @@ Chỉ muốn dùng DApp (đăng bài, chuyển tiền): xem [HUONG-DAN-THAM-GIA.
 
 ```
 git clone https://github.com/<tên-github-của-bạn>/Blockchain.git
-cd Blockchain\blogchain-truffle
+cd Blockchain\blockchain-truffle
 npm install
 ```
 
-3. Cài đặt chi tiết, các lệnh `npm run ...`, chạy thử với Ganache: xem [blogchain-truffle/README.md](blogchain-truffle/README.md).
+3. Cài đặt chi tiết, các lệnh `npm run ...`, chạy thử với Ganache: xem [blockchain-truffle/README.md](blockchain-truffle/README.md).
 
 > **Mỗi người dùng ví và file `.env` của riêng mình.** Không xin, không gửi private key hay cụm từ khôi phục cho nhau.
 > File `.env` đã bị `.gitignore` chặn; kiểm tra `git status` trước mỗi lần commit.
@@ -49,7 +49,7 @@ không push thẳng lên `main`.
    `https://<tên-github-của-bạn>.github.io/Blockchain/dapp/`.
    Lúc này trang vẫn **đọc dữ liệu từ contract của bản gốc** (địa chỉ nằm trong `dapp/contracts.json`).
 3. Deploy contract **của bạn** lên Sepolia:
-   - Tạo `.env` (xem `blogchain-truffle/.env.example`) với private key của **một ví riêng để deploy**.
+   - Tạo `.env` (xem `blockchain-truffle/.env.example`) với private key của **một ví riêng để deploy**.
    - Ví cần có Sepolia ETH: phí deploy cả 5 contract thường dưới 0,01 ETH (đo thật trên mạng, thay đổi theo
      độ đông của Sepolia); số dư nên có khoảng 0,02 ETH vì mạng yêu cầu số dư ≥ gas tối đa × trần phí.
    - Chạy `npm run deploy:sepolia`. Lệnh này deploy mới cả 5 contract (thư mục `build/` không có trên Git nên Truffle
@@ -57,14 +57,14 @@ không push thẳng lên `main`.
 4. Tăng `?v=` của `CONTRACTS_JSON_URL` trong `dapp/js/core.js`, commit, push. Trang của bạn giờ chạy với dữ liệu riêng;
    ví deploy là **chủ sở hữu** contract kiểm duyệt của bạn.
 5. Muốn thêm chức năng mới: viết contract + test + migration mới, chạy thử trên Ganache, rồi deploy riêng contract đó
-   (hướng dẫn ở [blogchain-truffle/README.md](blogchain-truffle/README.md)).
+   (hướng dẫn ở [blockchain-truffle/README.md](blockchain-truffle/README.md)).
 
 ## Quy tắc khi sửa mã
 
 - **Contract đã deploy không sửa được.** Sửa file `.sol` của contract đang chạy rồi deploy lại nghĩa là tạo contract
   **mới**, dữ liệu cũ nằm lại ở contract cũ. Trong bản chính, việc deploy lên Sepolia và cập nhật `dapp/contracts.json`
   do **chủ repo** làm; Pull Request chỉ gửi mã nguồn, test và migration.
-- Contract mới phải có **test** trong `blogchain-truffle/test/` (xem các file test sẵn có để làm theo).
+- Contract mới phải có **test** trong `blockchain-truffle/test/` (xem các file test sẵn có để làm theo).
 - Thử giao diện trên Ganache bằng cách đổi `const NET = NETWORKS.sepolia;` thành `NETWORKS.ganache` trong `dapp/js/core.js`,
   và **đổi lại trước khi commit**.
 - Sửa file `.js` trong `dapp/` hoặc `dapp/style.css` thì **tăng `?v=`** tương ứng trong `dapp/index.html`, nếu không trình duyệt
@@ -74,7 +74,7 @@ không push thẳng lên `main`.
 
 ## Danh sách kiểm tra trước khi gửi
 
-- [ ] `npm test` (trong `blogchain-truffle`, đang mở Ganache) chạy qua toàn bộ test
+- [ ] `npm test` (trong `blockchain-truffle`, đang mở Ganache) chạy qua toàn bộ test
 - [ ] Đã thử trên giao diện với Ganache; `dapp/js/core.js` đã đổi lại `NETWORKS.sepolia`
 - [ ] Đã tăng `?v=` nếu sửa file `.js` / `style.css`
 - [ ] `git status` không có `.env`, private key, thư mục `build/` hay `node_modules/`

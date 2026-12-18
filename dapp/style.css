@@ -34,7 +34,7 @@
   --verify-soft: #e3f5f2;
   --logs: #475569;
   --logs-soft: #f1f5f9;
-  --lending: #6d28d9; /* dành sẵn cho thẻ Cho vay P2P (docs/P2P-THIET-KE.md) */
+  --lending: #6d28d9; /* thẻ Cho vay P2P (docs/P2P-THIET-KE.md) */
   --lending-soft: #f3effe;
 
   --warning: #b45309;
@@ -321,7 +321,7 @@ code {
 /* ---------- Thẻ chức năng ---------- */
 .tabs {
   display: grid;
-  grid-template-columns: repeat(5, 1fr);
+  grid-template-columns: repeat(6, 1fr);
   gap: 10px;
   background: var(--surface);
   padding: 8px;
@@ -1014,10 +1014,70 @@ textarea.input-field { resize: vertical; line-height: 1.6; }
 
 .notice .icon { color: var(--warning); margin-top: 2px; }
 
+/* ---------- Cho vay P2P ---------- */
+.notice-lending { background: var(--lending-soft); border-color: #d8ccfb; color: #3b1a7a; }
+.notice-lending .icon { color: var(--lending); }
+
+.input-row-tight { gap: 8px; }
+.input-row-tight .select-unit { flex: 0 0 96px; cursor: pointer; }
+.calc-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+
+.calc-result { display: flex; flex-direction: column; gap: 14px; }
+.calc-main { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc-big {
+  display: flex; flex-direction: column; gap: 4px;
+  padding: 16px; border-radius: var(--radius-sm);
+  background: var(--lending-soft); border: 1px solid #d8ccfb;
+}
+.calc-big-label { font-size: 0.9rem; color: var(--text-secondary); font-weight: 600; }
+.calc-big-value { font-family: var(--font-mono); font-size: 1.3rem; font-weight: 700; color: var(--lending); overflow-wrap: anywhere; }
+.calc-big-note { font-size: 0.85rem; color: var(--text-muted); overflow-wrap: anywhere; }
+
+.calc-row { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+.calc-label { color: var(--text-muted); }
+.calc-value { font-weight: 700; text-align: right; }
+.calc-row-alert .calc-value { color: var(--danger); }
+
+.calc-scenarios { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.calc-scenario { padding: 14px 16px; border-radius: var(--radius-sm); border: 1px solid var(--border); font-size: 0.93rem; display: flex; flex-direction: column; gap: 6px; color: var(--text-secondary); }
+.calc-scenario strong { color: var(--text); }
+.calc-good { background: #ecfdf5; border-color: #a7f3d0; }
+.calc-bad { background: var(--danger-soft); border-color: #f5b5b5; }
+
+.calc-errors, .calc-warn { padding: 12px 14px; border-radius: var(--radius-sm); font-size: 0.93rem; display: flex; flex-direction: column; gap: 4px; }
+.calc-errors { background: var(--danger-soft); color: var(--danger); border: 1px solid #f5b5b5; }
+.calc-warn { background: var(--warning-soft); color: #78350f; border: 1px solid #fcd34d; }
+
+.lesson-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.lesson { padding: 18px; border-radius: var(--radius-sm); background: var(--surface-soft); border: 1px solid var(--border); color: var(--text-secondary); line-height: 1.65; }
+.lesson-title { display: flex; align-items: center; gap: 10px; font-size: 1.05rem; color: var(--text); margin-bottom: 8px; }
+.lesson-num, .flow-num {
+  display: inline-flex; align-items: center; justify-content: center; flex: 0 0 auto;
+  min-width: 30px; height: 30px; padding: 0 6px; border-radius: 999px;
+  background: var(--lending); color: #fff; font-size: 0.9rem; font-weight: 700;
+}
+
+.flow { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+.flow-step {
+  position: relative; display: flex; flex-direction: column; gap: 6px;
+  padding: 16px; border-radius: var(--radius-sm); border: 1.5px solid #d8ccfb; background: var(--lending-soft);
+  font-size: 0.93rem; color: var(--text-secondary);
+}
+.flow-step strong { color: var(--text); font-size: 1rem; }
+.flow-step .flow-num { align-self: flex-start; }
+.flow-good { background: #ecfdf5; border-color: #a7f3d0; }
+.flow-good .flow-num { background: var(--success); }
+.flow-bad { background: var(--danger-soft); border-color: #f5b5b5; }
+.flow-bad .flow-num { background: var(--danger); }
+
+.questions { padding-left: 22px; display: flex; flex-direction: column; gap: 10px; color: var(--text-secondary); }
+
 /* ---------- Màn hình nhỏ ---------- */
 @media (max-width: 900px) {
   .grid-2 { grid-template-columns: 1fr; }
   .onboard-steps { grid-template-columns: 1fr; }
+  .lesson-grid { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width: 640px) {
@@ -1037,6 +1097,7 @@ textarea.input-field { resize: vertical; line-height: 1.6; }
   .detail-row { flex-direction: column; gap: 2px; }
   .detail-label { flex: none; }
   .toast-area { right: 12px; left: 12px; bottom: 12px; max-width: none; }
+  .calc-main, .calc-scenarios, .flow { grid-template-columns: 1fr; }
 }
 
 @media (prefers-reduced-motion: reduce) {

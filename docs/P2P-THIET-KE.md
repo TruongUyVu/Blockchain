@@ -1,6 +1,9 @@
 # Thiết kế chức năng Cho vay ngang hàng (P2P Lending)
 
-> **Trạng thái:** bản thiết kế, **chưa triển khai**. Nền móng trong mã nguồn đã sẵn sàng (xem mục 7).
+> **Trạng thái:** contract **chưa triển khai**. Nền móng trong mã nguồn đã sẵn sàng (xem mục 7).
+> Trên web đã có thẻ **Cho vay** với **Máy tính khoản vay** (tính thế chấp, số phải trả, lãi quy năm, hai kịch bản
+> trả đúng hạn / quá hạn) và **bài học** P2P, trong `dapp/js/lending.js`. Thông số đề xuất nằm ở `LENDING_RULES`
+> đầu file đó: khi viết contract phải dùng đúng các số này.
 > Chỉ dùng để **học tập trên mạng thử nghiệm Sepolia**, không dùng tiền thật. Cho vay P2P bằng tiền thật ở Việt Nam
 > thuộc diện quản lý của Ngân hàng Nhà nước.
 
@@ -132,7 +135,7 @@ Dùng `test/helpers.js`: `expectRevert`, `increaseTime` (tua nhanh thời gian),
    (ERC-20), giá ETH từ oracle (Chainlink trên Sepolia) và thanh lý khi giá thế chấp giảm, mô hình pull payment.
 5. **Giai đoạn 5 – Giảng dạy:** kịch bản thực hành 1 buổi (chia vai người vay / cho vay), bài tập, câu hỏi thảo luận.
 
-## 9. Quy trình triển khai (theo `blogchain-truffle/README.md`)
+## 9. Quy trình triển khai (theo `blockchain-truffle/README.md`)
 
 1. Viết `contracts/P2PLending.sol` + `migrations/7_deploy_p2p_lending.js` (số migration tiếp theo) + `test/p2pLending.test.js`; `npm test` qua hết.
 2. Đo phí trên Sepolia (`eth_estimateGas`), báo giảng viên trước khi deploy.

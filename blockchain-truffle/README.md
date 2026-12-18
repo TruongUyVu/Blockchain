@@ -7,7 +7,7 @@ Giới thiệu chung và hướng dẫn cho người dùng: [README ở thư m�
 ## Cấu trúc
 
 ```
-blogchain-truffle/
+blockchain-truffle/
 ├── contracts/
 │   ├── Migrations.sol                 # contract chuẩn của Truffle
 │   ├── BlogChain.sol                  # blog: đăng, sửa, xóa mềm, đọc bài (chỉ tác giả sửa / xóa)
@@ -45,7 +45,7 @@ blogchain-truffle/
 Yêu cầu: Node.js 20, Truffle 5.x (`npm i -g truffle`; lỗi lạ trên Node 20 thì `npm i -g truffle@5.11.5`), Ganache.
 
 ```
-cd D:\Blogchain\blogchain-truffle
+cd D:\Blogchain\blockchain-truffle
 npm install
 copy .env.example .env
 notepad .env
@@ -180,7 +180,7 @@ biên dịch, so mã với mã trên chuỗi, **khớp 100% mới gửi đi**.
 ```
 dapp/
 ├── index.html          # khung trang: các thẻ chức năng + thứ tự nạp script
-├── style.css           # giao diện; màu từng thẻ: --blog, --transfer, --verify, --lookup, --logs, --lending (dành sẵn)
+├── style.css           # giao diện; màu từng thẻ: --blog, --transfer, --verify, --lookup, --logs, --lending
 ├── contracts.json      # ABI + địa chỉ + block deploy (npm run export tạo ra, không sửa tay)
 ├── js/
 │   ├── core.js         # LÕI: mạng & RPC, kho contract, ví, runTx, nhật ký, theo dõi sự kiện, registerModule
@@ -188,6 +188,7 @@ dapp/
 │   ├── transfer.js     # thẻ Chuyển tiền (Payments + MultiSend)
 │   ├── docs.js         # thẻ Xác thực (DocumentRegistry)
 │   ├── issuers.js      # người phát hành đã xác minh (IssuerRegistry), trong thẻ Xác thực
+│   ├── lending.js      # thẻ Cho vay: máy tính khoản vay, thông số đề xuất LENDING_RULES (contract P2P: đợt sau)
 │   └── lookup.js       # thẻ Tra cứu (mọi giao dịch)
 └── app.js              # khởi động: startApp(), nạp SAU CÙNG
 ```
